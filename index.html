@@ -20,429 +20,70 @@
       --card: #ffffff;
       --border: #e2e8f0;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--slate);
-      line-height: 1.5;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff;
-      padding: 2rem 1.5rem 2.5rem;
-      box-shadow: 0 4px 12px rgba(15, 61, 62, 0.15);
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .badge-rt {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    header h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-    }
-
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-
-    .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      font-size: 0.85rem;
-      padding-top: 1rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-      opacity: 0.95;
-    }
-
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: -1.35rem auto 1.5rem;
-      padding: 0 1.5rem;
-      max-width: 1280px;
-    }
-
-    .tab-btn {
-      background: var(--card);
-      color: var(--slate);
-      border: 1px solid var(--border);
-      padding: 0.65rem 1.2rem;
-      border-radius: 0.5rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      background: #f8fafc;
-      transform: translateY(-1px);
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    main {
-      padding: 0 1.5rem 3rem;
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-      animation: fadeIn 0.25s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .kpi-card {
-      background: var(--card);
-      border-radius: 0.75rem;
-      padding: 1.25rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--primary);
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--slate); line-height: 1.5; }
+    header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #fff; padding: 2rem 1.5rem 2.5rem; box-shadow: 0 4px 12px rgba(15, 61, 62, 0.15); }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
+    .badge-rt { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3); padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; }
+    header h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.35rem; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+    .meta-bar { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.85rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -1.35rem auto 1.5rem; padding: 0 1.5rem; max-width: 1280px; }
+    .tab-btn { background: var(--card); color: var(--slate); border: 1px solid var(--border); padding: 0.65rem 1.2rem; border-radius: 0.5rem; font-weight: 600; font-size: 0.9rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    main { padding: 0 1.5rem 3rem; max-width: 1280px; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.15rem; margin-bottom: 1.5rem; }
+    .kpi-card { background: var(--card); border-radius: 0.75rem; padding: 1.25rem; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); position: relative; overflow: hidden; }
+    .kpi-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); }
     .kpi-card.green::before { background: var(--accent); }
     .kpi-card.amber::before { background: var(--warning); }
     .kpi-card.red::before { background: var(--danger); }
-
-    .kpi-label {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-
-    .kpi-value {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .kpi-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
+    .kpi-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; margin-bottom: 0.4rem; }
+    .kpi-value { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin-bottom: 0.35rem; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .pill { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
     .pill-green { background: var(--accent-soft); color: #065f46; }
     .pill-amber { background: var(--warning-soft); color: #92400e; }
     .pill-red { background: var(--danger-soft); color: #991b1b; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    @media (max-width: 540px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 0.75rem;
-      padding: 1.4rem;
-      border: 1px solid var(--border);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      margin-bottom: 1.25rem;
-    }
-
-    .card h2 {
-      font-size: 1.1rem;
-      color: var(--primary);
-      margin-bottom: 0.3rem;
-    }
-
-    .card .subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 1.15rem;
-    }
-
-    .gauge-box {
-      margin: 1rem 0;
-    }
-
-    .gauge-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
-
-    .progress-track {
-      height: 22px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding-right: 10px;
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: width 0.6s ease;
-    }
-
-    .note-box {
-      background: #f8fafc;
-      border-left: 4px solid var(--primary-light);
-      padding: 0.9rem 1rem;
-      border-radius: 0 0.5rem 0.5rem 0;
-      font-size: 0.86rem;
-      color: var(--slate);
-      margin-top: 1rem;
-    }
-
-    .donut-wrapper {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 1.75rem;
-      padding: 0.5rem 0;
-    }
-
-    .legend-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.88rem;
-    }
-
-    .legend-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
-      flex-shrink: 0;
-    }
-
-    .bar-chart {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      height: 220px;
-      padding: 1.5rem 0.5rem 0.5rem;
-      border-bottom: 2px solid var(--border);
-      gap: 0.5rem;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex: 1;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .bar-val {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-
-    .bar-stack {
-      width: 65%;
-      max-width: 48px;
-      display: flex;
-      flex-direction: column-reverse;
-      border-radius: 4px 4px 0 0;
-      overflow: hidden;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+    @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border-radius: 0.75rem; padding: 1.4rem; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04); margin-bottom: 1.25rem; }
+    .card h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 0.3rem; }
+    .card .subtitle { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.15rem; }
+    .gauge-box { margin: 1rem 0; }
+    .gauge-header { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .progress-track { height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-size: 0.78rem; font-weight: 700; }
+    .note-box { background: #f8fafc; border-left: 4px solid var(--primary-light); padding: 0.9rem 1rem; border-radius: 0 0.5rem 0.5rem 0; font-size: 0.86rem; color: var(--slate); margin-top: 1rem; }
+    .donut-wrapper { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.75rem; padding: 0.5rem 0; }
+    .legend-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .legend-item { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+    .bar-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 220px; padding: 1.5rem 0.5rem 0.5rem; border-bottom: 2px solid var(--border); gap: 0.5rem; }
+    .bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; height: 100%; justify-content: flex-end; }
+    .bar-val { font-size: 0.75rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .bar-stack { width: 65%; max-width: 48px; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; }
     .bar-seg-papel { background: #1a5f63; }
     .bar-seg-plast { background: #10b981; }
-
-    .bar-lbl {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 6px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
-    th, td {
-      padding: 0.7rem 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #f8fafc;
-      color: var(--primary);
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    tr:hover td {
-      background: #f8fafc;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .filter-btn {
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: var(--slate);
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .sim-control {
-      background: #f8fafc;
-      padding: 1rem;
-      border-radius: 0.6rem;
-      border: 1px solid var(--border);
-    }
-
-    .sim-control label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
+    .bar-lbl { font-size: 0.74rem; color: var(--muted); margin-top: 6px; text-align: center; font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 0.7rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .filter-btn { padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--slate); }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .sim-control { background: #f8fafc; padding: 1rem; border-radius: 0.6rem; border: 1px solid var(--border); }
+    .sim-control label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.5rem; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    footer { text-align: center; padding: 1.5rem; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--border); background: #fff; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container">
       <div class="header-top">
@@ -456,3 +97,432 @@
         <span><strong>CNPJ:</strong> 23.244.463/0001-02</span>
         <span><strong>Unidades Autônomas:</strong> 21 Ativas (de 26 Lajes e Lojas)</span>
         <span><strong>Enquadramento Legal:</strong> Pequeno Gerador (Lei DF nº 5.610/2016)</span>
+        <span><strong>Base de Dados:</strong> Parecer Técnico nº 01/2026 &amp; Auditoria SINIR (Nov/25–Out/26)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-geral', this)">1. Visão Geral &amp; Gravimetria</button>
+    <button class="tab-btn" onclick="switchTab('tab-sinir', this)">2. Rastreabilidade SINIR (MTR × CDF)</button>
+    <button class="tab-btn" onclick="switchTab('tab-metas', this)">3. Metas 2027 &amp; Indicadores (KPIs)</button>
+    <button class="tab-btn" onclick="switchTab('tab-simulador', this)">4. Simulador de Desempenho</button>
+  </div>
+
+  <main>
+    <div id="tab-geral" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card green">
+          <div class="kpi-label">Geração Indiferenciada / Unidade</div>
+          <div class="kpi-value">36,67 L/dia</div>
+          <div class="kpi-sub"><span class="pill pill-green">69,44% abaixo do limite</span> Teto: 120 L/dia (Dec. 37.568/16)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Massa Diária de Rejeitos (Condomínio)</div>
+          <div class="kpi-value">269,50 kg/dia</div>
+          <div class="kpi-sub">12,83 kg/unid./dia • Densidade SLU: 0,35 kg/L</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Recicláveis Expedidos (SINIR)</div>
+          <div class="kpi-value">2.020,0 kg</div>
+          <div class="kpi-sub">Média: 168,33 kg/mês (6 coletas no ciclo)</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Certificação Final (CDF Emitido)</div>
+          <div class="kpi-value">78,47%</div>
+          <div class="kpi-sub"><span class="pill pill-amber">2 MTRs pendentes</span> 1.585 kg validados / 435 kg abertos</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Composição Gravimétrica Global (Base Anualizada)</h2>
+          <p class="subtitle">Participação mássica entre rejeitos indiferenciados e recicláveis secos rastreados</p>
+          <div class="donut-wrapper">
+            <svg width="180" height="180" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="3.8"></circle>
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#475569" stroke-width="3.8" stroke-dasharray="97.24 2.76" stroke-dashoffset="25"></circle>
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#0f3d3e" stroke-width="3.8" stroke-dasharray="2.62 97.38" stroke-dashoffset="-72.24"></circle>
+              <circle cx="18" cy="18" r="15.915" fill="transparent" stroke="#10b981" stroke-width="3.8" stroke-dasharray="0.14 99.86" stroke-dashoffset="-74.86"></circle>
+              <text x="18" y="17.5" text-anchor="middle" font-size="3.4" font-weight="bold" fill="#0f3d3e">73.168 kg</text>
+              <text x="18" y="21.5" text-anchor="middle" font-size="2.1" fill="#64748b">Projeção Anual</text>
+            </svg>
+            <ul class="legend-list">
+              <li class="legend-item">
+                <span class="legend-dot" style="background:#475569;"></span>
+                <div><strong>Indiferenciados (Rejeitos):</strong> 97,24%<br><span style="color:var(--muted); font-size:0.8rem;">5.929,0 kg/mês (22 dias úteis) • 71.148 kg/ano</span></div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-dot" style="background:#0f3d3e;"></span>
+                <div><strong>Papel e Papelão (Reciclável):</strong> 2,62%<br><span style="color:var(--muted); font-size:0.8rem;">159,88 kg/mês • 1.918,6 kg/ano (94,98% dos secos)</span></div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-dot" style="background:#10b981;"></span>
+                <div><strong>Plásticos (Reciclável):</strong> 0,14%<br><span style="color:var(--muted); font-size:0.8rem;">8,45 kg/mês • 101,4 kg/ano (5,02% dos secos)</span></div>
+              </li>
+            </ul>
+          </div>
+          <div class="note-box">
+            <strong>Leitura Técnica:</strong> A baixa participação percentual dos recicláveis (2,76%) indica elevado potencial de recuperação de papel e embalagens que hoje ainda são descartados nos rejeitos das lajes corporativas.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Enquadramento Legal — Lei Distrital nº 5.610/2016</h2>
+          <p class="subtitle">Aferição por unidade autônoma (Art. 3º do Decreto nº 37.568/2016 • Rateio: 21 unidades)</p>
+
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span>Volume Médio Diário por Unidade</span>
+              <span style="color:#065f46;">36,67 L/dia (Limite: 120,00 L/dia)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 30.6%; background: #10b981;">30,6%</div>
+            </div>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span>Massa Média Diária por Unidade (Fator SLU 0,35 kg/L)</span>
+              <span style="color:#065f46;">12,83 kg/dia (Limite: 42,00 kg/dia)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 30.6%; background: #0f3d3e;">30,6%</div>
+            </div>
+          </div>
+
+          <div class="gauge-box">
+            <div class="gauge-header">
+              <span>Desvio de Aterro pelos Recicláveis Certificados</span>
+              <span style="color:#0369a1;">~58,1 L/dia útil desviados</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: 32%; background: #0284c7;">Escudo ESG</div>
+            </div>
+          </div>
+
+          <div class="note-box">
+            <strong>Parecer Técnico nº 01/2026:</strong> O empreendimento situa-se <strong>69,44% abaixo</strong> do patamar de Grande Gerador. A Central de Resíduos atende às diretrizes construtivas da ABNT NBR 11174 (vistoria in loco de 04/11/2026).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Evolução das Coletas de Recicláveis Registradas no SINIR (Nov/2025 – Out/2026)</h2>
+        <p class="subtitle">Massa expedida por coleta sob demanda (kg) — Destinador: Capital Ind. e Com. de Prod. Recicláveis Ltda.</p>
+        <div class="bar-chart">
+          <div class="bar-col">
+            <div class="bar-val">302 kg</div>
+            <div class="bar-stack" style="height: 55%;">
+              <div class="bar-seg-papel" style="height: 94.7%;" title="Papel: 286 kg"></div>
+              <div class="bar-seg-plast" style="height: 5.3%;" title="Plástico: 16 kg"></div>
+            </div>
+            <div class="bar-lbl">05/12/25<br><span style="font-weight:400;">(Coleta 21/11)</span></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">518 kg</div>
+            <div class="bar-stack" style="height: 95%;">
+              <div class="bar-seg-papel" style="height: 97.7%;" title="Papel: 506 kg"></div>
+              <div class="bar-seg-plast" style="height: 2.3%;" title="Plástico: 12 kg"></div>
+            </div>
+            <div class="bar-lbl">26/01/26<br><span style="color:#065f46;">CDF OK</span></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">296 kg</div>
+            <div class="bar-stack" style="height: 54%;">
+              <div class="bar-seg-papel" style="height: 94.3%;" title="Papel: 279 kg"></div>
+              <div class="bar-seg-plast" style="height: 5.7%;" title="Plástico: 17 kg"></div>
+            </div>
+            <div class="bar-lbl">30/03/26<br><span style="color:#065f46;">CDF OK</span></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">226 kg</div>
+            <div class="bar-stack" style="height: 41%;">
+              <div class="bar-seg-papel" style="height: 90.3%;" title="Papel: 204 kg"></div>
+              <div class="bar-seg-plast" style="height: 9.7%;" title="Plástico: 22 kg"></div>
+            </div>
+            <div class="bar-lbl">02/07/26<br><span style="color:#92400e;">(Coleta 12/06)</span></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">545 kg</div>
+            <div class="bar-stack" style="height: 100%;">
+              <div class="bar-seg-papel" style="height: 97.8%;" title="Papel: 533 kg"></div>
+              <div class="bar-seg-plast" style="height: 2.2%;" title="Plástico: 12 kg"></div>
+            </div>
+            <div class="bar-lbl">20/07/26<br><span style="color:#92400e;">CDF 28d</span></div>
+          </div>
+          <div class="bar-col">
+            <div class="bar-val">133 kg</div>
+            <div class="bar-stack" style="height: 24%;">
+              <div class="bar-seg-papel" style="height: 83.2%;" title="Papel: 110,6 kg"></div>
+              <div class="bar-seg-plast" style="height: 16.8%;" title="Plástico: 22,4 kg"></div>
+            </div>
+            <div class="bar-lbl">30/10/26<br><span style="color:#991b1b;">Sem CDF</span></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:1.5rem; justify-content:center; margin-top:0.85rem; font-size:0.82rem;">
+          <span><strong style="color:#1a5f63;">■</strong> Papel e Papelão (1.918,6 kg)</span>
+          <span><strong style="color:#10b981;">■</strong> Embalagens Plásticas (101,4 kg)</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-sinir" class="tab-panel">
+      <div class="card">
+        <h2>Auditoria de Rastreabilidade (Portaria Conjunta DF nº 04/2021)</h2>
+        <p class="subtitle">Reconciliação entre os Manifestos de Transporte (MTR) e Certificados de Destinação Final (CDF)</p>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterMTR('all', this)">Todos os MTRs (6)</button>
+          <button class="filter-btn" onclick="filterMTR('ok', this)">Com CDF Emitido (4)</button>
+          <button class="filter-btn" onclick="filterMTR('orfao', this)">MTRs Órfãos / Pendências (2)</button>
+        </div>
+        <div class="table-wrap">
+          <table id="mtr-table">
+            <thead>
+              <tr>
+                <th>Nº MTR (SINIR)</th>
+                <th>Emissão MTR</th>
+                <th>Coleta Real</th>
+                <th>Nº CDF</th>
+                <th>Emissão CDF</th>
+                <th>Papel (kg)</th>
+                <th>Plástico (kg)</th>
+                <th>Total (kg)</th>
+                <th>Situação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="orfao">
+                <td><strong>531028516572</strong></td>
+                <td>05/12/2025</td>
+                <td>21/11/2025</td>
+                <td>—</td>
+                <td>—</td>
+                <td>286,0</td>
+                <td>16,0</td>
+                <td><strong>302,0</strong></td>
+                <td><span class="pill pill-red">MTR Órfão (Sem CDF)</span></td>
+              </tr>
+              <tr data-status="ok">
+                <td><strong>531029223280</strong></td>
+                <td>26/01/2026</td>
+                <td>N/I</td>
+                <td>4764530/2026</td>
+                <td>06/02/2026</td>
+                <td>506,0</td>
+                <td>12,0</td>
+                <td><strong>518,0</strong></td>
+                <td><span class="pill pill-green">Certificado (100%)</span></td>
+              </tr>
+              <tr data-status="ok">
+                <td><strong>531030213091</strong></td>
+                <td>30/03/2026</td>
+                <td>N/I</td>
+                <td>4926867/2026</td>
+                <td>31/03/2026</td>
+                <td>279,0</td>
+                <td>17,0</td>
+                <td><strong>296,0</strong></td>
+                <td><span class="pill pill-green">Certificado (100%)</span></td>
+              </tr>
+              <tr data-status="ok">
+                <td><strong>531031714462</strong></td>
+                <td>02/07/2026</td>
+                <td>12/06/2026</td>
+                <td>5238066/2026</td>
+                <td>06/07/2026</td>
+                <td>204,0</td>
+                <td>22,0</td>
+                <td><strong>226,0</strong></td>
+                <td><span class="pill pill-amber">Emissão Retroativa</span></td>
+              </tr>
+              <tr data-status="ok">
+                <td><strong>531031966412</strong></td>
+                <td>20/07/2026</td>
+                <td>20/07/2026</td>
+                <td>5374751/2026</td>
+                <td>17/08/2026</td>
+                <td>533,0</td>
+                <td>12,0</td>
+                <td><strong>545,0</strong></td>
+                <td><span class="pill pill-amber">Atraso CDF (28d)</span></td>
+              </tr>
+              <tr data-status="orfao">
+                <td><strong>531035184931</strong></td>
+                <td>30/10/2026</td>
+                <td>30/10/2026</td>
+                <td>—</td>
+                <td>—</td>
+                <td>110,6</td>
+                <td>22,4</td>
+                <td><strong>133,0</strong></td>
+                <td><span class="pill pill-red">MTR Órfão (Sem CDF)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Apontamentos de Auditoria (Capítulo 14 do PGRS):</strong> (1) Nos 4 ciclos concluídos, o índice de aproveitamento na recicladora foi de <strong>100%</strong> (sem glosa por contaminação); (2) Necessário cobrar os CDFs dos MTRs 531028516572 e 531035184931; (3) Substituir o código IBAMA 030308 (industrial) por 150101 ou 200101 (comercial) e preencher obrigatoriamente a placa do veículo.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-metas" class="tab-panel">
+      <div class="card">
+        <h2>Matriz de Indicadores (KPIs) e Metas Práticas — Ciclo 2026/2027</h2>
+        <p class="subtitle">Diretrizes estabelecidas no Capítulo 19 da Atualização do PGRS (ABNT NBR 17100-1:2023)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Indicador / Meta Prática</th>
+                <th>Como Acompanhar</th>
+                <th>Linha de Base (2026)</th>
+                <th>Meta Alvo (2027)</th>
+                <th>Frequência</th>
+                <th>Responsável</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Conformidade Documental (MTR/CDF)</strong></td>
+                <td>Conferência dos recibos no sistema SINIR</td>
+                <td>78,47% (2 MTRs pendentes)</td>
+                <td><span class="pill pill-green">100% com CDF em até 10 dias</span></td>
+                <td>Imediato / A cada coleta</td>
+                <td>Supervisão / Gerência</td>
+              </tr>
+              <tr>
+                <td><strong>2. Expansão da Coleta Seletiva</strong></td>
+                <td>Soma das pesagens e recibos da recicladora</td>
+                <td>2,76% (168,3 kg/mês)</td>
+                <td><span class="pill pill-green">&ge; 5,0% (&ge; 300 kg/mês)</span></td>
+                <td>Trimestral</td>
+                <td>Gerência / Supervisão</td>
+              </tr>
+              <tr>
+                <td><strong>3. Enquadramento Legal (Pequeno Gerador)</strong></td>
+                <td>Volume Diário Indiferenciado &divide; 21 Unidades</td>
+                <td>36,67 L/unid./dia</td>
+                <td><span class="pill pill-green">Manter &lt; 60 L/unid./dia</span></td>
+                <td>Semestral</td>
+                <td>RT / Supervisão Predial</td>
+              </tr>
+              <tr>
+                <td><strong>4. Pureza da Segregação na Fonte</strong></td>
+                <td>(Peso Aceito no CDF &divide; Peso Enviado MTR) &times; 100</td>
+                <td>100,0% (nos 4 CDFs)</td>
+                <td><span class="pill pill-green">Manter &ge; 95% (Glosa &lt; 5%)</span></td>
+                <td>A cada coleta</td>
+                <td>Supervisão / Limpeza</td>
+              </tr>
+              <tr>
+                <td><strong>5. Logística Reversa (Resíduos Classe I)</strong></td>
+                <td>Certificados de destinação de pilhas/lâmpadas</td>
+                <td>Passivo acumulado na Central</td>
+                <td><span class="pill pill-green">2 coletas certificadas/ano</span></td>
+                <td>Semestral (1ª em 60d)</td>
+                <td>Gerência Predial</td>
+              </tr>
+              <tr>
+                <td><strong>6. Coleta Seletiva nas Lajes Corporativas</strong></td>
+                <td>Inspeção visual via Checklist Digital (Anexo IV)</td>
+                <td>100% Implantada (Nov/2026)</td>
+                <td><span class="pill pill-green">Manter 100% operante</span></td>
+                <td>Mensal</td>
+                <td>Supervisão Predial</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-simulador" class="tab-panel">
+      <div class="card">
+        <h2>Simulador de Metas e Enquadramento Legal (Ciclo 2026/2027)</h2>
+        <p class="subtitle">Simule o impacto da melhoria na segregação das lajes corporativas e da variação de ocupação do edifício</p>
+        <div class="sim-grid">
+          <div class="sim-control">
+            <label><span>Meta Mensal de Recicláveis (kg/mês):</span> <strong id="lbl-rec">300 kg</strong></label>
+            <input type="range" id="inp-rec" min="100" max="1000" step="10" value="300" oninput="updateSim()">
+          </div>
+          <div class="sim-control">
+            <label><span>Rejeito Diário Total do Prédio (kg/dia):</span> <strong id="lbl-rej">270 kg</strong></label>
+            <input type="range" id="inp-rej" min="150" max="600" step="5" value="270" oninput="updateSim()">
+          </div>
+          <div class="sim-control">
+            <label><span>Unidades Autônomas Consideradas:</span> <strong id="lbl-unid">21 unid.</strong></label>
+            <input type="range" id="inp-unid" min="15" max="26" step="1" value="21" oninput="updateSim()">
+          </div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card green" id="sim-card-legal">
+            <div class="kpi-label">Volume Diário por Unidade (Fator 0,35 kg/L)</div>
+            <div class="kpi-value" id="sim-vol-unid">36,73 L/dia</div>
+            <div class="kpi-sub" id="sim-status-legal">Pequeno Gerador (69,4% abaixo do limite)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recicláveis Recuperados em 12 Meses</div>
+            <div class="kpi-value" id="sim-rec-ano">3.600 kg</div>
+            <div class="kpi-sub" id="sim-rec-ganho">+78,2% acima da linha de base (2.020 kg)</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-label">Nova Taxa de Desvio de Aterro</div>
+            <div class="kpi-value" id="sim-taxa-desvio">4,81%</div>
+            <div class="kpi-sub">Base: 22 dias úteis/mês</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Elaborado por <strong>Jorge Alexandre Silva</strong> (CRQ-12 nº 12201553 / CRA-DF nº 6.00520) — Responsável Técnico pelo PGRS 2026 do Condomínio do Edifício Sede CNP Brasil.
+  </footer>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+    function filterMTR(status, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#mtr-table tbody tr').forEach(row => {
+        row.style.display = (status === 'all' || row.getAttribute('data-status') === status) ? '' : 'none';
+      });
+    }
+    function updateSim() {
+      const recMes = parseFloat(document.getElementById('inp-rec').value);
+      const rejDia = parseFloat(document.getElementById('inp-rej').value);
+      const unid = parseInt(document.getElementById('inp-unid').value);
+      document.getElementById('lbl-rec').textContent = recMes + ' kg';
+      document.getElementById('lbl-rej').textContent = rejDia + ' kg';
+      document.getElementById('lbl-unid').textContent = unid + ' unid.';
+      const volUnidDia = (rejDia / 0.35) / unid;
+      const margem = ((120 - volUnidDia) / 120) * 100;
+      const elVol = document.getElementById('sim-vol-unid');
+      const elStatus = document.getElementById('sim-status-legal');
+      const elCard = document.getElementById('sim-card-legal');
+      elVol.textContent = volUnidDia.toFixed(2).replace('.', ',') + ' L/dia';
+      if (volUnidDia <= 120) {
+        elCard.className = 'kpi-card green';
+        elStatus.textContent = `Pequeno Gerador (${margem.toFixed(1).replace('.', ',')}% abaixo do limite)`;
+      } else {
+        elCard.className = 'kpi-card red';
+        elStatus.textContent = 'Atenção: Ultrapassa o limite de 120 L/dia (Grande Gerador)';
+      }
+      const recAno = recMes * 12;
+      const ganho = ((recAno - 2020) / 2020) * 100;
+      document.getElementById('sim-rec-ano').textContent = recAno.toLocaleString('pt-BR') + ' kg';
+      document.getElementById('sim-rec-ganho').textContent = (ganho >= 0 ? '+' : '') + ganho.toFixed(1).replace('.', ',') + '% em relação à linha de base (2.020 kg)';
+      const taxaDesvio = (recMes / (recMes + rejDia * 22)) * 100;
+      document.getElementById('sim-taxa-desvio').textContent = taxaDesvio.toFixed(2).replace('.', ',') + '%';
+    }
+    updateSim();
+  </script>
+</body>
+</html>
