@@ -86,7 +86,6 @@
       opacity: 0.95;
     }
 
-    /* Tabs */
     .nav-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -138,7 +137,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -203,7 +201,6 @@
     .pill-amber { background: var(--warning-soft); color: #92400e; }
     .pill-red { background: var(--danger-soft); color: #991b1b; }
 
-    /* Content Cards & Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
@@ -236,7 +233,6 @@
       margin-bottom: 1.15rem;
     }
 
-    /* Progress / Benchmark bars */
     .gauge-box {
       margin: 1rem 0;
     }
@@ -280,7 +276,6 @@
       margin-top: 1rem;
     }
 
-    /* Pure SVG / CSS Charts */
     .donut-wrapper {
       display: flex;
       flex-wrap: wrap;
@@ -311,7 +306,6 @@
       flex-shrink: 0;
     }
 
-    /* Bar Chart */
     .bar-chart {
       display: flex;
       align-items: flex-end;
@@ -358,7 +352,6 @@
       font-weight: 600;
     }
 
-    /* Tables */
     .table-wrap {
       overflow-x: auto;
     }
@@ -386,24 +379,22 @@
       background: #f8fafc;
     }
 
-    .num { text-align: right; font-variant-numeric: tabular-nums; }
-
-    /* Filter buttons */
-    .filter-group {
+    .filter-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       margin-bottom: 1rem;
-      flex-wrap: wrap;
     }
 
     .filter-btn {
       padding: 0.4rem 0.85rem;
-      border-radius: 0.4rem;
+      border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      color: var(--slate);
     }
 
     .filter-btn.active {
@@ -412,28 +403,32 @@
       border-color: var(--primary);
     }
 
-    /* Simulator */
     .sim-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sim-control {
       background: #f8fafc;
       padding: 1rem;
       border-radius: 0.6rem;
       border: 1px solid var(--border);
-      margin-bottom: 1rem;
     }
 
     .sim-control label {
-      display: block;
-      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
       font-weight: 600;
-      color: var(--slate);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.5rem;
     }
 
-    .sim-control input[type="range"] {
+    input[type="range"] {
       width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     footer {
@@ -448,484 +443,16 @@
 </head>
 <body>
 
-<header>
-  <div class="container">
-    <div class="header-top">
-      <div>
-        <h1>Painel de Monitoramento Ambiental — PGRS 2026</h1>
-        <p>Condomínio do Edifício Sede CNP Brasil • Setor Hoteleiro Norte, Quadra 01, Bloco E – Brasília/DF</p>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>Painel de Monitoramento Ambiental — PGRS 2026</h1>
+          <p>Condomínio do Edifício Sede CNP Brasil • Setor Hoteleiro Norte, Quadra 01, Bloco E – Brasília/DF</p>
+        </div>
+        <div class="badge-rt">RT: Jorge Alexandre Silva • CRQ-12 nº 12201553 (Ciclo 2026/2027)</div>
       </div>
-      <div class="badge-rt">RT: Jorge Alexandre Silva • CRQ-12 nº 12201553 (Ciclo 2026/2027)</div>
-    </div>
-    <div class="meta-bar">
-      <span><strong>CNPJ:</strong> 23.244.463/0001-02</span>
-      <span><strong>Unidades Autônomas:</strong> 20 (17 Lajes + Lojas)</span>
-      <span><strong>Enquadramento Legal:</strong> Pequeno Gerador (Lei DF nº 5.610/2016)</span>
-      <span><strong>Base de Dados:</strong> Parecer Técnico nº 01/2026 & Auditoria SINIR (Nov/25–Out/26)</span>
-    </div>
-  </div>
-</header>
-
-<nav class="nav-tabs">
-  <button class="tab-btn active" onclick="openTab('visao-geral', this)">1. Visão Geral & Gravimetria</button>
-  <button class="tab-btn" onclick="openTab('rastreabilidade', this)">2. Rastreabilidade SINIR (MTR × CDF)</button>
-  <button class="tab-btn" onclick="openTab('metas-kpis', this)">3. Metas 2027 & Indicadores (KPIs)</button>
-  <button class="tab-btn" onclick="openTab('simulador', this)">4. Simulador de Desempenho</button>
-</nav>
-
-<main class="container">
-
-  <!-- TAB 1: VISÃO GERAL & GRAVIMETRIA -->
-  <section id="visao-geral" class="tab-panel active">
-    <div class="kpi-grid">
-      <div class="kpi-card green">
-        <div class="kpi-label">Geração Indiferenciada / Unidade</div>
-        <div class="kpi-value">38,50 L/dia</div>
-        <div class="kpi-sub"><span class="pill pill-green">67,92% abaixo do limite</span> Teto: 120 L/dia (Dec. 37.568/16)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Massa Diária de Rejeitos (Condomínio)</div>
-        <div class="kpi-value">269,50 kg/dia</div>
-        <div class="kpi-sub">13,48 kg/unid./dia • Densidade SLU: 0,35 kg/L</div>
-      </div>
-      <div class="kpi-card green">
-        <div class="kpi-label">Recicláveis Expedidos (SINIR)</div>
-        <div class="kpi-value">2.020,0 kg</div>
-        <div class="kpi-sub">Média: 168,33 kg/mês (6 coletas no ciclo)</div>
-      </div>
-      <div class="kpi-card amber">
-        <div class="kpi-label">Certificação Final (CDF Emitido)</div>
-        <div class="kpi-value">78,47%</div>
-        <div class="kpi-sub"><span class="pill pill-amber">2 MTRs pendentes</span> 1.585 kg validados / 435 kg abertos</div>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <!-- Composição Gravimétrica -->
-      <div class="card">
-        <h2>Composição Gravimétrica Global (Base Anualizada)</h2>
-        <p class="subtitle">Participação mássica entre rejeitos indiferenciados e recicláveis secos rastreados</p>
-        <div class="donut-wrapper">
-          <svg width="190" height="190" viewBox="0 0 42 42">
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e2e8f0" stroke-width="6"></circle>
-            <!-- Não recicláveis: 97.24% -->
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#64748b" stroke-width="6"
-                    stroke-dasharray="97.24 2.76" stroke-dashoffset="25"></circle>
-            <!-- Papel/Papelão: 2.62% -->
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#1a5f63" stroke-width="6"
-                    stroke-dasharray="2.62 97.38" stroke-dashoffset="27.76"></circle>
-            <!-- Plástico: 0.14% -->
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#10b981" stroke-width="6"
-                    stroke-dasharray="0.40 99.60" stroke-dashoffset="25.14"></circle>
-            <text x="21" y="20" text-anchor="middle" font-size="4.4" font-weight="bold" fill="#0f3d3e">73.168 kg</text>
-            <text x="21" y="24.5" text-anchor="middle" font-size="2.7" fill="#64748b">Projeção Anual</text>
-          </svg>
-          <ul class="legend-list">
-            <li class="legend-item">
-              <span class="legend-dot" style="background:#64748b"></span>
-              <div><strong>Indiferenciados (Rejeitos):</strong> 97,24%<br><small>5.929,0 kg/mês (22 dias úteis) • 71.148 kg/ano</small></div>
-            </li>
-            <li class="legend-item">
-              <span class="legend-dot" style="background:#1a5f63"></span>
-              <div><strong>Papel e Papelão (Reciclável):</strong> 2,62%<br><small>159,88 kg/mês • 1.918,6 kg/ano (94,98% dos secos)</small></div>
-            </li>
-            <li class="legend-item">
-              <span class="legend-dot" style="background:#10b981"></span>
-              <div><strong>Plásticos (Reciclável):</strong> 0,14%<br><small>8,45 kg/mês • 101,4 kg/ano (5,02% dos secos)</small></div>
-            </li>
-          </ul>
-        </div>
-        <div class="note-box">
-          <strong>Leitura Técnica:</strong> A baixa participação percentual dos recicláveis (2,76%) indica elevado potencial de recuperação de papel e embalagens que hoje ainda são descartados nos rejeitos das lajes corporativas.
-        </div>
-      </div>
-
-      <!-- Margem de Segurança Legal -->
-      <div class="card">
-        <h2>Enquadramento Legal — Lei Distrital nº 5.610/2016</h2>
-        <p class="subtitle">Aferição por unidade autônoma (Art. 3º do Decreto nº 37.568/2016 • Rateio: 20 unidades)</p>
-
-        <div class="gauge-box">
-          <div class="gauge-header">
-            <span>Volume Médio Diário por Unidade</span>
-            <span style="color:#065f46">38,50 L/dia (Limite: 120,00 L/dia)</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: 32.08%; background: var(--accent);">32,1%</div>
-          </div>
-        </div>
-
-        <div class="gauge-box">
-          <div class="gauge-header">
-            <span>Massa Média Diária por Unidade (Fator SLU 0,35 kg/L)</span>
-            <span style="color:#065f46">13,48 kg/dia (Limite: 42,00 kg/dia)</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: 32.10%; background: var(--primary-light);">32,1%</div>
-          </div>
-        </div>
-
-        <div class="gauge-box">
-          <div class="gauge-header">
-            <span>Desvio de Aterro pelos Recicláveis Certificados</span>
-            <span style="color:#0f3d3e">~58,1 L/dia útil desviados</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: 48.4%; background: #0284c7;">Escudo ESG</div>
-          </div>
-        </div>
-
-        <div class="note-box">
-          <strong>Parecer Técnico nº 01/2026:</strong> O empreendimento situa-se <strong>67,92% abaixo</strong> do patamar de Grande Gerador. A Central de Resíduos atende às diretrizes construtivas da ABNT NBR 11174 (vistoria in loco de 04/11/2026).
-        </div>
-      </div>
-    </div>
-
-    <!-- Gráfico de Barras das 6 Coletas -->
-    <div class="card">
-      <h2>Evolução das Coletas de Recicláveis Registradas no SINIR (Nov/2025 – Out/2026)</h2>
-      <p class="subtitle">Massa expedida por coleta sob demanda (kg) — Destinador: Capital Ind. e Com. de Prod. Recicláveis Ltda.</p>
-      <div class="bar-chart">
-        <div class="bar-col">
-          <div class="bar-val">302 kg</div>
-          <div class="bar-stack" style="height: 55%;">
-            <div class="bar-seg-papel" style="height: 94.7%;" title="Papel/Papelão: 286 kg"></div>
-            <div class="bar-seg-plast" style="height: 5.3%;" title="Plástico: 16 kg"></div>
-          </div>
-          <div class="bar-lbl">05/12/25<br><small>(Coleta 21/11)</small></div>
-        </div>
-        <div class="bar-col">
-          <div class="bar-val">518 kg</div>
-          <div class="bar-stack" style="height: 95%;">
-            <div class="bar-seg-papel" style="height: 97.7%;" title="Papel/Papelão: 506 kg"></div>
-            <div class="bar-seg-plast" style="height: 2.3%;" title="Plástico: 12 kg"></div>
-          </div>
-          <div class="bar-lbl">26/01/26<br><small>CDF OK</small></div>
-        </div>
-        <div class="bar-col">
-          <div class="bar-val">296 kg</div>
-          <div class="bar-stack" style="height: 54%;">
-            <div class="bar-seg-papel" style="height: 94.3%;" title="Papel/Papelão: 279 kg"></div>
-            <div class="bar-seg-plast" style="height: 5.7%;" title="Plástico: 17 kg"></div>
-          </div>
-          <div class="bar-lbl">30/03/26<br><small>CDF OK</small></div>
-        </div>
-        <div class="bar-col">
-          <div class="bar-val">226 kg</div>
-          <div class="bar-stack" style="height: 41%;">
-            <div class="bar-seg-papel" style="height: 90.3%;" title="Papel/Papelão: 204 kg"></div>
-            <div class="bar-seg-plast" style="height: 9.7%;" title="Plástico: 22 kg"></div>
-          </div>
-          <div class="bar-lbl">02/07/26<br><small>(Coleta 12/06)</small></div>
-        </div>
-        <div class="bar-col">
-          <div class="bar-val">545 kg</div>
-          <div class="bar-stack" style="height: 100%;">
-            <div class="bar-seg-papel" style="height: 97.8%;" title="Papel/Papelão: 533 kg"></div>
-            <div class="bar-seg-plast" style="height: 2.2%;" title="Plástico: 12 kg"></div>
-          </div>
-          <div class="bar-lbl">20/07/26<br><small>CDF 28d</small></div>
-        </div>
-        <div class="bar-col">
-          <div class="bar-val">133 kg</div>
-          <div class="bar-stack" style="height: 24%;">
-            <div class="bar-seg-papel" style="height: 83.2%;" title="Papel/Papelão: 110,6 kg"></div>
-            <div class="bar-seg-plast" style="height: 16.8%;" title="Plástico: 22,4 kg"></div>
-          </div>
-          <div class="bar-lbl">30/10/26<br><small>Sem CDF</small></div>
-        </div>
-      </div>
-      <div style="display:flex; gap:1.5rem; margin-top:0.85rem; font-size:0.82rem; justify-content:center;">
-        <span><span class="legend-dot" style="display:inline-block; background:#1a5f63; vertical-align:middle;"></span> Papel e Papelão (1.918,6 kg)</span>
-        <span><span class="legend-dot" style="display:inline-block; background:#10b981; vertical-align:middle;"></span> Embalagens Plásticas (101,4 kg)</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 2: RASTREABILIDADE SINIR -->
-  <section id="rastreabilidade" class="tab-panel">
-    <div class="card">
-      <h2>Auditoria de Rastreabilidade (Portaria Conjunta DF nº 04/2021)</h2>
-      <p class="subtitle">Reconciliação entre os Manifestos de Transporte (MTR) e Certificados de Destinação Final (CDF)</p>
-
-      <div class="filter-group">
-        <button class="filter-btn active" onclick="filterMtr('todos', this)">Todos os MTRs (6)</button>
-        <button class="filter-btn" onclick="filterMtr('ok', this)">Com CDF Emitido (4)</button>
-        <button class="filter-btn" onclick="filterMtr('pendente', this)">MTRs Órfãos / Pendências (2)</button>
-      </div>
-
-      <div class="table-wrap">
-        <table id="mtr-table">
-          <thead>
-            <tr>
-              <th>Nº MTR (SINIR)</th>
-              <th>Emissão MTR</th>
-              <th>Coleta Real</th>
-              <th>Nº CDF</th>
-              <th>Emissão CDF</th>
-              <th class="num">Papel (kg)</th>
-              <th class="num">Plástico (kg)</th>
-              <th class="num">Total (kg)</th>
-              <th>Situação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr data-status="pendente">
-              <td><strong>531028516572</strong></td>
-              <td>05/12/2025</td>
-              <td>21/11/2025</td>
-              <td>—</td>
-              <td>—</td>
-              <td class="num">286,0</td>
-              <td class="num">16,0</td>
-              <td class="num"><strong>302,0</strong></td>
-              <td><span class="pill pill-red">MTR Órfão (Sem CDF)</span></td>
-            </tr>
-            <tr data-status="ok">
-              <td><strong>531029223280</strong></td>
-              <td>26/01/2026</td>
-              <td>N/I</td>
-              <td>4764530/2026</td>
-              <td>06/02/2026</td>
-              <td class="num">506,0</td>
-              <td class="num">12,0</td>
-              <td class="num"><strong>518,0</strong></td>
-              <td><span class="pill pill-green">Certificado (100%)</span></td>
-            </tr>
-            <tr data-status="ok">
-              <td><strong>531030213091</strong></td>
-              <td>30/03/2026</td>
-              <td>N/I</td>
-              <td>4926867/2026</td>
-              <td>31/03/2026</td>
-              <td class="num">279,0</td>
-              <td class="num">17,0</td>
-              <td class="num"><strong>296,0</strong></td>
-              <td><span class="pill pill-green">Certificado (100%)</span></td>
-            </tr>
-            <tr data-status="ok">
-              <td><strong>531031714462</strong></td>
-              <td>02/07/2026</td>
-              <td>12/06/2026</td>
-              <td>5238066/2026</td>
-              <td>06/07/2026</td>
-              <td class="num">204,0</td>
-              <td class="num">22,0</td>
-              <td class="num"><strong>226,0</strong></td>
-              <td><span class="pill pill-amber">Emissão Retroativa</span></td>
-            </tr>
-            <tr data-status="ok">
-              <td><strong>531031966412</strong></td>
-              <td>20/07/2026</td>
-              <td>20/07/2026</td>
-              <td>5374751/2026</td>
-              <td>17/08/2026</td>
-              <td class="num">533,0</td>
-              <td class="num">12,0</td>
-              <td class="num"><strong>545,0</strong></td>
-              <td><span class="pill pill-amber">Atraso CDF (28d)</span></td>
-            </tr>
-            <tr data-status="pendente">
-              <td><strong>531035184931</strong></td>
-              <td>30/10/2026</td>
-              <td>30/10/2026</td>
-              <td>—</td>
-              <td>—</td>
-              <td class="num">110,6</td>
-              <td class="num">22,4</td>
-              <td class="num"><strong>133,0</strong></td>
-              <td><span class="pill pill-red">MTR Órfão (Sem CDF)</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note-box">
-        <strong>Apontamentos de Auditoria (Capítulo 13 do PGRS):</strong>
-        (1) Nos 4 ciclos concluídos, o índice de aproveitamento na recicladora foi de <strong>100%</strong> (sem glosa por contaminação);
-        (2) Necessário cobrar os CDFs dos MTRs <code>531028516572</code> e <code>531035184931</code>;
-        (3) Substituir o código IBAMA <code>030308</code> (industrial) por <code>150101</code> ou <code>200101</code> (comercial) e preencher obrigatoriamente a placa do veículo.
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: METAS & KPIS -->
-  <section id="metas-kpis" class="tab-panel">
-    <div class="card">
-      <h2>Matriz de Indicadores (KPIs) e Metas — Ciclo 2026/2027</h2>
-      <p class="subtitle">Diretrizes estabelecidas no Capítulo 18 da Atualização do PGRS (ABNT NBR 17100-1:2023)</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Indicador (KPI)</th>
-              <th>Fórmula de Apuração</th>
-              <th>Linha de Base (2026)</th>
-              <th>Meta Alvo (2027)</th>
-              <th>Frequência</th>
-              <th>Responsável</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Taxa de Recuperação de Recicláveis</strong></td>
-              <td>(Massa Reciclada ÷ Massa Total Gerada) × 100</td>
-              <td>2,76% (168,3 kg/mês)</td>
-              <td><span class="pill pill-green">≥ 5,0% (≥ 250 kg/mês)</span></td>
-              <td>Mensal</td>
-              <td>RT / Gerência</td>
-            </tr>
-            <tr>
-              <td><strong>Conformidade Documental (MTR/CDF)</strong></td>
-              <td>(MTRs com CDF em até 10 dias ÷ Total MTRs) × 100</td>
-              <td>50,0% no prazo</td>
-              <td><span class="pill pill-green">100% em até 10 dias</span></td>
-              <td>A cada coleta</td>
-              <td>Gestor Predial</td>
-            </tr>
-            <tr>
-              <td><strong>Índice de Reconciliação Interna</strong></td>
-              <td>100% − |(% Divergência Planilha vs. CDF)|</td>
-              <td>38,9% (subnotificado)</td>
-              <td><span class="pill pill-green">≥ 95% de aderência</span></td>
-              <td>Mensal</td>
-              <td>Encarregado Limpeza</td>
-            </tr>
-            <tr>
-              <td><strong>Geração Indiferenciada / Unidade</strong></td>
-              <td>Volume Diário Indiferenciado ÷ 20 Unidades</td>
-              <td>38,50 L/unid./dia</td>
-              <td><span class="pill pill-green">Manter &lt; 45 L/unid./dia</span></td>
-              <td>Trimestral</td>
-              <td>RT do PGRS</td>
-            </tr>
-            <tr>
-              <td><strong>Aproveitamento na Triagem</strong></td>
-              <td>(Peso Aceito no CDF ÷ Peso Enviado MTR) × 100</td>
-              <td>100,0% (nos 4 CDFs)</td>
-              <td><span class="pill pill-green">Manter ≥ 95%</span></td>
-              <td>A cada coleta</td>
-              <td>RT / Destinador</td>
-            </tr>
-            <tr>
-              <td><strong>Implantação Coleta Seletiva nas Lajes</strong></td>
-              <td>(Lajes com coletores padronizados ÷ Lajes ocupadas) × 100</td>
-              <td>Parcial (sacos no piso)</td>
-              <td><span class="pill pill-amber">100% até Fev/2027</span></td>
-              <td>Trimestral</td>
-              <td>Administração</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: SIMULADOR INTERATIVO -->
-  <section id="simulador" class="tab-panel">
-    <div class="card">
-      <h2>Simulador de Metas e Enquadramento Legal (Ciclo 2026/2027)</h2>
-      <p class="subtitle">Simule o impacto da melhoria na segregação das lajes corporativas e da variação de ocupação do edifício</p>
-
-      <div class="sim-grid">
-        <div class="sim-control">
-          <label for="sim-recicl">Meta Mensal de Recicláveis (kg/mês): <strong id="val-recicl">250</strong> kg</label>
-          <input type="range" id="sim-recicl" min="150" max="600" step="10" value="250" oninput="updateSim()" />
-        </div>
-        <div class="sim-control">
-          <label for="sim-rejeito">Rejeito Diário Total do Prédio (kg/dia): <strong id="val-rejeito">270</strong> kg</label>
-          <input type="range" id="sim-rejeito" min="150" max="900" step="10" value="270" oninput="updateSim()" />
-        </div>
-        <div class="sim-control">
-          <label for="sim-unid">Unidades Autônomas Consideradas: <strong id="val-unid">20</strong> unid.</label>
-          <input type="range" id="sim-unid" min="10" max="25" step="1" value="20" oninput="updateSim()" />
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card green" id="sim-card-legal">
-          <div class="kpi-label">Volume Diário por Unidade (Fator 0,35 kg/L)</div>
-          <div class="kpi-value" id="out-litros">38,57 L/dia</div>
-          <div class="kpi-sub" id="out-status">Pequeno Gerador (67,9% abaixo do limite)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Recicláveis Recuperados em 12 Meses</div>
-          <div class="kpi-value" id="out-anual">3.000 kg</div>
-          <div class="kpi-sub" id="out-ganho">+48,5% acima da linha de base (2.020 kg)</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-label">Nova Taxa de Desvio de Aterro</div>
-          <div class="kpi-value" id="out-desvio">4,04%</div>
-          <div class="kpi-sub">Base: 22 dias úteis/mês</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  Elaborado por <strong>Jorge Alexandre Silva</strong> (CRQ-12 nº 12201553 / CRA-DF nº 6.00520) — Responsável Técnico pelo PGRS 2026 do Condomínio do Edifício Sede CNP Brasil.
-</footer>
-
-<script>
-  function openTab(tabId, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    btn.classList.add('active');
-  }
-
-  function filterMtr(status, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('#mtr-table tbody tr').forEach(row => {
-      if (status === 'todos' || row.dataset.status === status) {
-        row.style.display = '';
-      } else {
-        row.style.display = 'none';
-      }
-    });
-  }
-
-  function updateSim() {
-    const reciclMes = parseFloat(document.getElementById('sim-recicl').value);
-    const rejeitoDia = parseFloat(document.getElementById('sim-rejeito').value);
-    const unid = parseFloat(document.getElementById('sim-unid').value);
-
-    document.getElementById('val-recicl').textContent = reciclMes;
-    document.getElementById('val-rejeito').textContent = rejeitoDia;
-    document.getElementById('val-unid').textContent = unid;
-
-    const volTotalDia = rejeitoDia / 0.35;
-    const volUnidDia = volTotalDia / unid;
-    const margem = ((120 - volUnidDia) / 120) * 100;
-
-    const reciclAno = reciclMes * 12;
-    const ganhoPct = ((reciclAno - 2020) / 2020) * 100;
-
-    const rejeitoMes = rejeitoDia * 22;
-    const desvio = (reciclMes / (reciclMes + rejeitoMes)) * 100;
-
-    document.getElementById('out-litros').textContent = volUnidDia.toFixed(2).replace('.', ',') + ' L/dia';
-    document.getElementById('out-anual').textContent = reciclAno.toLocaleString('pt-BR') + ' kg';
-    document.getElementById('out-ganho').textContent = (ganhoPct >= 0 ? '+' : '') + ganhoPct.toFixed(1).replace('.', ',') + '% frente à base (2.020 kg)';
-    document.getElementById('out-desvio').textContent = desvio.toFixed(2).replace('.', ',') + '%';
-
-    const cardLegal = document.getElementById('sim-card-legal');
-    const outStatus = document.getElementById('out-status');
-    cardLegal.className = 'kpi-card';
-    if (volUnidDia <= 108) {
-      cardLegal.classList.add('green');
-      outStatus.textContent = `Pequeno Gerador (${margem.toFixed(1).replace('.', ',')}% abaixo do teto de 120 L)`;
-    } else if (volUnidDia <= 120) {
-      cardLegal.classList.add('amber');
-      outStatus.textContent = `Zona de Alerta (${margem.toFixed(1).replace('.', ',')}% abaixo do limite legal)`;
-    } else {
-      cardLegal.classList.add('red');
-      outStatus.textContent = 'Ultrapassa 120 L/unid./dia (Enquadramento Grande Gerador)';
-    }
-  }
-</script>
-</body>
-</html>
+      <div class="meta-bar">
+        <span><strong>CNPJ:</strong> 23.244.463/0001-02</span>
+        <span><strong>Unidades Autônomas:</strong> 21 Ativas (de 26 Lajes e Lojas)</span>
+        <span><strong>Enquadramento Legal:</strong> Pequeno Gerador (Lei DF nº 5.610/2016)</span>
